@@ -1,0 +1,1521 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HM Portal - Admin Control Panel</title>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <!-- Custom Styling -->
+  <link href="styles.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Login Container Overlay -->
+  <div id="login-container" class="d-flex align-items-center justify-content-center min-vh-100">
+    <div class="login-card p-4 p-md-5">
+      <div class="login-header text-center mb-4">
+        <div class="login-logo mb-2">
+          <i class="bi bi-shield-check text-info fs-1"></i>
+        </div>
+        <h3 class="fw-bold mb-1 text-gradient">HM PORTAL</h3>
+        <p class="text-secondary small">Operations & Procurement Control Panel</p>
+      </div>
+      
+      <!-- Login Form -->
+      <form id="login-form">
+        <div class="mb-3">
+          <label for="login-username" class="form-label small fw-semibold">Username</label>
+          <div class="input-group">
+            <span class="input-group-text bg-transparent border-end-0"><i class="bi bi-person text-secondary"></i></span>
+            <input type="text" class="form-control border-start-0 ps-0" id="login-username" placeholder="Enter username" required>
+          </div>
+        </div>
+        
+        <div class="mb-3">
+          <label for="login-password" class="form-label small fw-semibold">Password</label>
+          <div class="input-group">
+            <span class="input-group-text bg-transparent border-end-0"><i class="bi bi-lock text-secondary"></i></span>
+            <input type="password" class="form-control border-start-0 border-end-0 ps-0" id="login-password" placeholder="Enter password" required>
+            <span class="input-group-text bg-transparent border-start-0 cursor-pointer" id="toggle-password-btn" style="cursor: pointer;">
+              <i class="bi bi-eye text-secondary" id="password-eye-icon"></i>
+            </span>
+          </div>
+        </div>
+        
+        <!-- Error Alert -->
+        <div class="alert alert-danger d-none py-2 px-3 small border-0 mb-3" id="login-error-msg" role="alert">
+          <i class="bi bi-exclamation-triangle-fill me-2"></i> Invalid username or password.
+        </div>
+
+        <button type="submit" class="btn btn-info w-100 fw-semibold text-white py-2 mb-4" id="btn-login-submit">
+          <i class="bi bi-box-arrow-in-right me-1"></i> Sign In
+        </button>
+      </form>
+      
+      <!-- Demo Select -->
+      <div class="demo-login-box p-3 rounded">
+        <div class="small fw-bold text-secondary mb-2"><i class="bi bi-magic me-1 text-info"></i> Quick Demo Login</div>
+        <select class="form-select form-select-sm" id="demo-account-select">
+          <option value="">-- Choose a Profile --</option>
+          <option value="admin">Administrator (Full Access)</option>
+          <option value="rajesh">Indenter: Rajesh Kumar</option>
+          <option value="amit">Indenter: Amit Patel</option>
+          <option value="user">Regular User (Read Only)</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main App Content Container (hidden when logged out) -->
+  <div id="app-container" class="d-none">
+
+  <!-- Sidebar Navigation -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <i class="bi bi-shield-check text-info"></i>
+      <span>HM PORTAL</span>
+    </div>
+    <ul class="sidebar-menu">
+      <li class="sidebar-item active" data-pane="dashboard">
+        <a href="#"><i class="bi bi-grid-fill"></i><span>Dashboard</span></a>
+      </li>
+      <li class="sidebar-item" data-pane="organogram">
+        <a href="#"><i class="bi bi-diagram-3-fill"></i><span>Organogram</span></a>
+      </li>
+      <li class="sidebar-item" data-pane="hr-manpower">
+        <a href="#"><i class="bi bi-people-fill"></i><span>HR Manpower</span></a>
+      </li>
+      <li class="sidebar-item" data-pane="electrical-license">
+        <a href="#"><i class="bi bi-lightning-charge-fill"></i><span>Electrical License</span></a>
+      </li>
+      <li class="sidebar-item" data-pane="procurement">
+        <a href="#"><i class="bi bi-cart-fill"></i><span>Procurement (P&C)</span></a>
+      </li>
+      <li class="sidebar-item" data-pane="audit-observation">
+        <a href="#"><i class="bi bi-shield-fill-exclamation"></i><span>Audits</span></a>
+      </li>
+      <li class="sidebar-item" data-pane="installation-details">
+        <a href="#"><i class="bi bi-building-fill"></i><span>Installations</span></a>
+      </li>
+      <li class="sidebar-item" data-pane="internal-circular">
+        <a href="#"><i class="bi bi-card-text"></i><span>Circulars & Orders</span></a>
+      </li>
+      <li class="sidebar-item" data-pane="technical-docs">
+        <a href="#"><i class="bi bi-file-earmark-medical-fill"></i><span>Technical Docs</span></a>
+      </li>
+      <li class="sidebar-item" data-pane="fmp-dpr">
+        <a href="#"><i class="bi bi-calendar-check-fill"></i><span>FMP DPR (Activity)</span></a>
+      </li>
+      <li class="sidebar-item" data-pane="miscellanies">
+        <a href="#"><i class="bi bi-collection-fill"></i><span>Miscellanies</span></a>
+      </li>
+    </ul>
+    <div class="sidebar-footer">
+      <div>HM Portal v1.0.0</div>
+      <div>© 2026 Operations Team</div>
+    </div>
+  </aside>
+
+  <!-- Main Wrapper -->
+  <div class="main-wrapper">
+    
+    <!-- Top Navbar -->
+    <header class="top-navbar">
+      <div class="d-flex align-items-center">
+        <button class="btn btn-link d-lg-none p-0 me-3 text-secondary" id="sidebar-toggle">
+          <i class="bi bi-list fs-3"></i>
+        </button>
+        <h4 class="mb-0 fw-bold text-gradient" id="page-title">Dashboard</h4>
+      </div>
+      
+      <!-- Navbar Actions (User Info, Theme Toggle & Sign Out) -->
+      <div class="d-flex align-items-center gap-3">
+        <!-- Logged-in User Badge -->
+        <div class="d-flex align-items-center gap-2 border-end pe-3 me-1">
+          <div class="user-avatar-badge rounded-circle bg-info text-white d-flex align-items-center justify-content-center" style="width: 32px; height: 32px; font-weight: 700; font-size: 0.95rem;" id="user-avatar-initials">
+            A
+          </div>
+          <div class="lh-sm text-start d-none d-md-block">
+            <div class="fw-bold small text-truncate" id="user-display-name" style="max-width: 140px;">Administrator</div>
+            <div class="text-secondary" style="font-size: 0.7rem;" id="user-display-role">Admin Account</div>
+          </div>
+        </div>
+
+        <!-- Dark Mode Toggle -->
+        <div class="theme-switch" id="theme-toggle" title="Toggle Light/Dark Mode">
+          <i class="bi bi-moon-stars-fill text-secondary fs-5" id="theme-icon"></i>
+        </div>
+
+        <!-- Sign Out Button -->
+        <button class="btn btn-outline-danger btn-sm px-3 d-flex align-items-center gap-1" id="btn-logout" title="Sign Out">
+          <i class="bi bi-box-arrow-right"></i> <span class="d-none d-sm-inline">Sign Out</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="content-area">
+      
+      <!-- PANE 1: DASHBOARD -->
+      <div id="pane-dashboard" class="pane-content">
+        <!-- KPI Row -->
+        <div class="row g-4 mb-4">
+          <div class="col-xl-3 col-md-6">
+            <div class="card-stat d-flex justify-content-between align-items-center">
+              <div>
+                <span class="text-secondary small fw-semibold d-block mb-1">HR MANPOWER</span>
+                <h3 class="mb-0 fw-bold" id="kpi-hr-count">0</h3>
+              </div>
+              <div class="rounded-circle bg-primary-subtle p-3 text-primary">
+                <i class="bi bi-people-fill fs-4 text-info"></i>
+              </div>
+            </div>
+          </div>
+          <div class="col-xl-3 col-md-6">
+            <div class="card-stat d-flex justify-content-between align-items-center">
+              <div>
+                <span class="text-secondary small fw-semibold d-block mb-1">ACTIVE P&C CASES</span>
+                <h3 class="mb-0 fw-bold" id="kpi-pc-count">0</h3>
+              </div>
+              <div class="rounded-circle bg-success-subtle p-3 text-success">
+                <i class="bi bi-cart-fill fs-4 text-success"></i>
+              </div>
+            </div>
+          </div>
+          <div class="col-xl-3 col-md-6">
+            <div class="card-stat d-flex justify-content-between align-items-center">
+              <div>
+                <span class="text-secondary small fw-semibold d-block mb-1">OPEN AUDITS</span>
+                <h3 class="mb-0 fw-bold" id="kpi-audit-count">0</h3>
+              </div>
+              <div class="rounded-circle bg-warning-subtle p-3 text-warning">
+                <i class="bi bi-shield-fill-exclamation fs-4 text-warning"></i>
+              </div>
+            </div>
+          </div>
+          <div class="col-xl-3 col-md-6">
+            <div class="card-stat d-flex justify-content-between align-items-center">
+              <div>
+                <span class="text-secondary small fw-semibold d-block mb-1">DPR JOBS TODAY</span>
+                <h3 class="mb-0 fw-bold" id="kpi-dpr-count">0</h3>
+              </div>
+              <div class="rounded-circle bg-danger-subtle p-3 text-danger">
+                <i class="bi bi-calendar-check-fill fs-4 text-danger"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Charts and Alerts Row -->
+        <div class="row g-4 mb-4">
+          <div class="col-lg-6">
+            <div class="custom-card h-100">
+              <div class="card-header">
+                <span>Procurement Cases Distribution</span>
+              </div>
+              <div class="card-body d-flex align-items-center justify-content-center">
+                <div id="chart-procurement" style="width: 100%; min-height: 280px;"></div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="custom-card h-100">
+              <div class="card-header">
+                <span>Daily Activity Log Trend</span>
+              </div>
+              <div class="card-body d-flex align-items-center justify-content-center">
+                <div id="chart-dpr" style="width: 100%; min-height: 280px;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-lg-4">
+            <!-- License alerts -->
+            <div class="custom-card h-100">
+              <div class="card-header">
+                <span>License Expiry Alerts</span>
+              </div>
+              <div class="card-body p-0">
+                <ul class="list-group list-group-flush" id="license-alerts-list">
+                  <!-- JS populated -->
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-8">
+            <div class="custom-card h-100">
+              <div class="card-header">
+                <span>Recent Audit Observations</span>
+              </div>
+              <div class="card-body p-0">
+                <div class="table-responsive">
+                  <table class="table table-hover table-custom">
+                    <thead>
+                      <tr>
+                        <th>Date</th>
+                        <th>Audit Type</th>
+                        <th>Observation Details</th>
+                        <th>Severity</th>
+                        <th>Status</th>
+                      </tr>
+                    </thead>
+                    <tbody id="dashboard-recent-audits">
+                      <!-- JS populated -->
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANE 2: ORGANOGRAM -->
+      <div id="pane-organogram" class="pane-content d-none">
+        <div class="custom-card">
+          <div class="card-header">
+            <span>Organizational Structure</span>
+            <button class="btn btn-primary btn-sm admin-only" id="btn-add-organogram-node">
+              <i class="bi bi-plus-lg me-1"></i> Add Position
+            </button>
+          </div>
+          <div class="card-body overflow-auto">
+            <div class="organogram-container">
+              <div id="organogram-tree" class="tree">
+                <!-- Organogram Tree rendered dynamically -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANE 3: HR MANPOWER -->
+      <div id="pane-hr-manpower" class="pane-content d-none">
+        <!-- Filters -->
+        <div class="filter-panel">
+          <div class="row g-3 align-items-end">
+            <div class="col-md-4">
+              <label class="form-label small fw-medium">Search by Name/Designation</label>
+              <input type="text" class="form-control" id="hr-search" placeholder="Type name or designation...">
+            </div>
+            <div class="col-md-3">
+              <label class="form-label small fw-medium">Discipline</label>
+              <select class="form-select" id="hr-filter-discipline">
+                <option value="">All Disciplines</option>
+                <option value="Electrical">Electrical</option>
+                <option value="Mechanical">Mechanical</option>
+                <option value="Instrumentation">Instrumentation</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="col-md-3">
+              <label class="form-label small fw-medium">Installation Type</label>
+              <select class="form-select" id="hr-filter-installation">
+                <option value="">All Types</option>
+                <option value="FMP">FMP</option>
+                <option value="ST">Surface Technology (ST)</option>
+                <option value="DS">Drilling Services (DS)</option>
+                <option value="WS">Workover Services (WS)</option>
+              </select>
+            </div>
+            <div class="col-md-2 d-grid">
+              <button class="btn btn-secondary btn-sm" id="btn-reset-hr-filters">Reset Filters</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="custom-card">
+          <div class="card-header">
+            <span>Technical Manpower Directory</span>
+            <div class="d-flex gap-2">
+              <button class="btn btn-outline-secondary btn-sm admin-only" onclick="downloadImportSample('manpower')" title="Download Excel Template">
+                <i class="bi bi-download"></i> Sample Template
+              </button>
+              <button class="btn btn-outline-primary btn-sm admin-only" onclick="triggerBulkImport('manpower')">
+                <i class="bi bi-file-earmark-excel-fill me-1"></i> Import Excel/CSV
+              </button>
+              <button class="btn btn-primary btn-sm admin-only" id="btn-add-hr">
+                <i class="bi bi-plus-lg me-1"></i> Add Manpower
+              </button>
+            </div>
+          </div>
+          <div class="card-body p-0">
+            <div class="table-responsive">
+              <table class="table table-hover table-custom">
+                <thead>
+                  <tr>
+                    <th>S.No</th>
+                    <th>Name</th>
+                    <th>Designation</th>
+                    <th>Discipline</th>
+                    <th>Installation Category</th>
+                    <th>Current Placement</th>
+                    <th>Contact No</th>
+                    <th>Email</th>
+                    <th>Qualifications</th>
+                    <th>Remarks</th>
+                    <th class="text-end admin-only">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="hr-table-body">
+                  <!-- Dynamic Rows -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANE 4: ELECTRICAL LICENSE -->
+      <div id="pane-electrical-license" class="pane-content d-none">
+        <div class="filter-panel">
+          <div class="row g-3 align-items-end">
+            <div class="col-md-4">
+              <label class="form-label small fw-medium">Search License Holder</label>
+              <input type="text" class="form-control" id="license-search" placeholder="Type name or license number...">
+            </div>
+            <div class="col-md-4">
+              <label class="form-label small fw-medium">License Status</label>
+              <select class="form-select" id="license-filter-status">
+                <option value="">All Statuses</option>
+                <option value="active">Active</option>
+                <option value="expiring">Expiring Soon (within 60 days)</option>
+                <option value="expired">Expired</option>
+              </select>
+            </div>
+            <div class="col-md-4 d-grid">
+              <button class="btn btn-secondary btn-sm" id="btn-reset-license-filters">Reset Filters</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="custom-card">
+          <div class="card-header">
+            <span>Electrical Supervisory License Holders</span>
+            <div class="d-flex gap-2">
+              <button class="btn btn-outline-secondary btn-sm admin-only" onclick="downloadImportSample('licenses')" title="Download Excel Template">
+                <i class="bi bi-download"></i> Sample Template
+              </button>
+              <button class="btn btn-outline-primary btn-sm admin-only" onclick="triggerBulkImport('licenses')">
+                <i class="bi bi-file-earmark-excel-fill me-1"></i> Import Excel/CSV
+              </button>
+              <button class="btn btn-primary btn-sm admin-only" id="btn-add-license">
+                <i class="bi bi-plus-lg me-1"></i> Add License Holder
+              </button>
+            </div>
+          </div>
+          <div class="card-body p-0">
+            <div class="table-responsive">
+              <table class="table table-hover table-custom">
+                <thead>
+                  <tr>
+                    <th>S.No</th>
+                    <th>Name</th>
+                    <th>Designation</th>
+                    <th>License Number</th>
+                    <th>Expiry Date</th>
+                    <th>Class of License</th>
+                    <th>Authorized Voltage</th>
+                    <th>State of Issue</th>
+                    <th>Current Placement</th>
+                    <th>Status</th>
+                    <th>Remarks</th>
+                    <th class="text-end admin-only">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="license-table-body">
+                  <!-- Dynamic Rows -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANE 5: PROCUREMENT (P&C) -->
+      <div id="pane-procurement" class="pane-content d-none">
+        <!-- Role Simulation Warning/Notice for Procurement -->
+        <div class="alert alert-info d-flex align-items-center mb-3" role="alert">
+          <i class="bi bi-info-circle-fill me-2 fs-5"></i>
+          <div>
+            <strong>Procurement Access Control:</strong>
+            <span id="procurement-role-desc">As Admin, you can add and edit all cases.</span>
+          </div>
+        </div>
+
+        <div class="filter-panel">
+          <div class="row g-3 align-items-end">
+            <div class="col-md-3">
+              <label class="form-label small fw-medium">Search description / PR / Tender</label>
+              <input type="text" class="form-control" id="procurement-search" placeholder="Search...">
+            </div>
+            <div class="col-md-3">
+              <label class="form-label small fw-medium">Section</label>
+              <select class="form-select" id="procurement-filter-section">
+                <option value="">All Sections</option>
+                <option value="ST-E">ST-E (Surface Elec)</option>
+                <option value="ST-M">ST-M (Surface Mech)</option>
+                <option value="ST-I">ST-I (Surface Instt)</option>
+                <option value="DS-E">DS-E (Drilling Elec)</option>
+                <option value="DS-M">DS-M (Drilling Mech)</option>
+                <option value="DS-I">DS-I (Drilling Instt)</option>
+                <option value="WS-E">WS-E (Workover Elec)</option>
+                <option value="WS-M">WS-M (Workover Mech)</option>
+                <option value="WS-I">WS-I (Workover Instt)</option>
+              </select>
+            </div>
+            <div class="col-md-2">
+              <label class="form-label small fw-medium">Case Type</label>
+              <select class="form-select" id="procurement-filter-type">
+                <option value="">All Types</option>
+                <option value="Service">Service</option>
+                <option value="Spare">Spare</option>
+                <option value="Store">Store</option>
+                <option value="Capital">Capital</option>
+                <option value="Works">Works</option>
+                <option value="Project">Project</option>
+                <option value="Petty Purch">Petty Purch</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="col-md-2">
+              <label class="form-label small fw-medium">Status</label>
+              <select class="form-select" id="procurement-filter-status">
+                <option value="">All Statuses</option>
+                <option value="Initiated">Initiated</option>
+                <option value="Tendering">Tendering</option>
+                <option value="PO Placed">PO Placed</option>
+                <option value="Delivered">Delivered</option>
+                <option value="Closed">Closed</option>
+              </select>
+            </div>
+            <div class="col-md-2 d-grid">
+              <button class="btn btn-secondary btn-sm" id="btn-reset-procurement-filters">Reset Filters</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="custom-card">
+          <div class="card-header">
+            <span>Procurement (P&C) Cases Detail</span>
+            <div class="d-flex gap-2">
+              <button class="btn btn-outline-success btn-sm" id="btn-export-procurement">
+                <i class="bi bi-file-earmark-excel-fill me-1"></i> Export Excel
+              </button>
+              <button class="btn btn-outline-secondary btn-sm user-edit-procurement-only" onclick="downloadImportSample('procurement')" title="Download Excel Template">
+                <i class="bi bi-download"></i> Sample Template
+              </button>
+              <button class="btn btn-outline-primary btn-sm user-edit-procurement-only" onclick="triggerBulkImport('procurement')">
+                <i class="bi bi-file-earmark-excel-fill me-1"></i> Import Excel/CSV
+              </button>
+              <button class="btn btn-primary btn-sm user-edit-procurement-only" id="btn-add-procurement">
+                <i class="bi bi-plus-lg me-1"></i> New Procurement Case
+              </button>
+            </div>
+          </div>
+          <div class="card-body p-0">
+            <div class="table-responsive">
+              <table class="table table-hover table-custom" style="min-width: 1400px;">
+                <thead>
+                  <tr>
+                    <th>S/N</th>
+                    <th>Section</th>
+                    <th>Case Type</th>
+                    <th>Description of Case</th>
+                    <th>Req. Date</th>
+                    <th>Date Initiated</th>
+                    <th>PR No</th>
+                    <th>Purchase GP</th>
+                    <th>Sanctioned Amt (₹)</th>
+                    <th>Disha File No</th>
+                    <th>Processed By</th>
+                    <th>Tender No</th>
+                    <th>OLA</th>
+                    <th>PO</th>
+                    <th>Date of Delivery</th>
+                    <th>Payment Status</th>
+                    <th>Status</th>
+                    <th>Dealing Officer</th>
+                    <th>Indenter</th>
+                    <th>Remarks</th>
+                    <th class="text-end user-edit-procurement-only">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="procurement-table-body">
+                  <!-- Dynamic Rows -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANE 6: AUDITS -->
+      <div id="pane-audit-observation" class="pane-content d-none">
+        <div class="filter-panel">
+          <div class="row g-3 align-items-end">
+            <div class="col-md-4">
+              <label class="form-label small fw-medium">Search Observation</label>
+              <input type="text" class="form-control" id="audit-search" placeholder="Type key words...">
+            </div>
+            <div class="col-md-3">
+              <label class="form-label small fw-medium">Audit Category</label>
+              <select class="form-select" id="audit-filter-category">
+                <option value="">All Categories</option>
+                <option value="DGMS">DGMS</option>
+                <option value="OISD">OISD</option>
+                <option value="CHSE">CHSE</option>
+                <option value="Energy Audit">Energy Audit</option>
+                <option value="Technical Audit">Technical Audit</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="col-md-3">
+              <label class="form-label small fw-medium">Compliance Status</label>
+              <select class="form-select" id="audit-filter-status">
+                <option value="">All Statuses</option>
+                <option value="Open">Open</option>
+                <option value="In-Progress">In-Progress</option>
+                <option value="Closed">Closed</option>
+              </select>
+            </div>
+            <div class="col-md-2 d-grid">
+              <button class="btn btn-secondary btn-sm" id="btn-reset-audit-filters">Reset Filters</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="custom-card">
+          <div class="card-header">
+            <span>Audit Observations Tracker</span>
+            <div class="d-flex gap-2">
+              <button class="btn btn-outline-secondary btn-sm admin-only" onclick="downloadImportSample('audits')" title="Download Excel Template">
+                <i class="bi bi-download"></i> Sample Template
+              </button>
+              <button class="btn btn-outline-primary btn-sm admin-only" onclick="triggerBulkImport('audits')">
+                <i class="bi bi-file-earmark-excel-fill me-1"></i> Import Excel/CSV
+              </button>
+              <button class="btn btn-primary btn-sm admin-only" id="btn-add-audit">
+                <i class="bi bi-plus-lg me-1"></i> Add Audit Observation
+              </button>
+            </div>
+          </div>
+          <div class="card-body p-0">
+            <div class="table-responsive">
+              <table class="table table-hover table-custom">
+                <thead>
+                  <tr>
+                    <th>S.No</th>
+                    <th>Audit Date</th>
+                    <th>Category</th>
+                    <th>Observation Details</th>
+                    <th>Severity</th>
+                    <th>Recommendation</th>
+                    <th>Responsibility</th>
+                    <th>Target Date</th>
+                    <th>Status</th>
+                    <th>Actual Comp Date</th>
+                    <th>Remarks</th>
+                    <th class="text-end admin-only">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="audit-table-body">
+                  <!-- Dynamic Rows -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANE 7: INSTALLATION DETAILS -->
+      <div id="pane-installation-details" class="pane-content d-none">
+        <!-- Sub Tabs -->
+        <ul class="nav nav-tabs mb-3" id="installation-subtabs" role="tablist">
+          <li class="nav-item" role="presentation">
+            <button class="nav-link active" id="subtab-surface" data-bs-toggle="tab" type="button" role="tab">Surface Details</button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" id="subtab-drilling" data-bs-toggle="tab" type="button" role="tab">Drilling Details</button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" id="subtab-workover" data-bs-toggle="tab" type="button" role="tab">Workover Rig Details</button>
+          </li>
+        </ul>
+
+        <div class="filter-panel">
+          <div class="row g-3 align-items-end">
+            <div class="col-md-6">
+              <label class="form-label small fw-medium">Search Installation/Rig</label>
+              <input type="text" class="form-control" id="installation-search" placeholder="Search by name, location, or status...">
+            </div>
+            <div class="col-md-4">
+              <label class="form-label small fw-medium">Operational Status</label>
+              <select class="form-select" id="installation-filter-status">
+                <option value="">All Statuses</option>
+                <option value="Operational">Operational</option>
+                <option value="Idle">Idle</option>
+                <option value="Under Maintenance">Under Maintenance</option>
+                <option value="Decommissioned">Decommissioned</option>
+              </select>
+            </div>
+            <div class="col-md-2 d-grid">
+              <button class="btn btn-secondary btn-sm" id="btn-reset-installation-filters">Reset Filters</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="custom-card">
+          <div class="card-header">
+            <span id="installation-card-title">Surface Details Directory</span>
+            <div class="d-flex gap-2">
+              <button class="btn btn-outline-secondary btn-sm admin-only" onclick="downloadImportSample('installations')" title="Download Excel Template">
+                <i class="bi bi-download"></i> Sample Template
+              </button>
+              <button class="btn btn-outline-primary btn-sm admin-only" onclick="triggerBulkImport('installations')">
+                <i class="bi bi-file-earmark-excel-fill me-1"></i> Import Excel/CSV
+              </button>
+              <button class="btn btn-primary btn-sm admin-only" id="btn-add-installation">
+                <i class="bi bi-plus-lg me-1"></i> Add Installation
+              </button>
+            </div>
+          </div>
+          <div class="card-body p-0">
+            <div class="table-responsive">
+              <table class="table table-hover table-custom">
+                <thead>
+                  <tr>
+                    <th>S.No</th>
+                    <th>Name/Rig</th>
+                    <th>Location / Block</th>
+                    <th>Status</th>
+                    <th>In-Charge Officer</th>
+                    <th>Contact Info</th>
+                    <th>Major Equipment</th>
+                    <th>Remarks</th>
+                    <th class="text-end admin-only">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="installation-table-body">
+                  <!-- Dynamic Rows -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANE 8: INTERNAL CIRCULARS & ORDERS -->
+      <div id="pane-internal-circular" class="pane-content d-none">
+        <div class="filter-panel">
+          <div class="row g-3 align-items-end">
+            <div class="col-md-8">
+              <label class="form-label small fw-medium">Search Circulars</label>
+              <input type="text" class="form-control" id="circular-search" placeholder="Type title, ref number or category...">
+            </div>
+            <div class="col-md-4 d-grid">
+              <button class="btn btn-primary btn-sm admin-only" id="btn-add-circular">
+                <i class="bi bi-plus-lg me-1"></i> Upload Circular / Order
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <h5 class="fw-bold mb-3">Internal Orders & Circulars Archive</h5>
+        <div id="circulars-list-container">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- PANE 9: TECHNICAL DOCUMENTS -->
+      <div id="pane-technical-docs" class="pane-content d-none">
+        <div class="filter-panel">
+          <div class="row g-3 align-items-end">
+            <div class="col-md-5">
+              <label class="form-label small fw-medium">Search Documents</label>
+              <input type="text" class="form-control" id="tech-docs-search" placeholder="Search by name, doc number...">
+            </div>
+            <div class="col-md-3">
+              <label class="form-label small fw-medium">Discipline</label>
+              <select class="form-select" id="tech-docs-filter-discipline">
+                <option value="">All Disciplines</option>
+                <option value="Electrical">Electrical</option>
+                <option value="Mechanical">Mechanical</option>
+                <option value="Instrumentation">Instrumentation</option>
+                <option value="Safety">Safety</option>
+                <option value="Operations">Operations</option>
+              </select>
+            </div>
+            <div class="col-md-4 d-grid">
+              <button class="btn btn-primary btn-sm admin-only" id="btn-add-tech-doc">
+                <i class="bi bi-plus-lg me-1"></i> Upload Technical Document
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <h5 class="fw-bold mb-3">Technical Document Repository</h5>
+        <div id="tech-docs-list-container">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- PANE 10: FMP DPR (ACTIVITY TRACKER) -->
+      <div id="pane-fmp-dpr" class="pane-content d-none">
+        <div class="filter-panel">
+          <div class="row g-3 align-items-end">
+            <div class="col-md-3">
+              <label class="form-label small fw-medium">Search problem / job description / rig</label>
+              <input type="text" class="form-control" id="dpr-search" placeholder="Search...">
+            </div>
+            <div class="col-md-3">
+              <label class="form-label small fw-medium">Service</label>
+              <select class="form-select" id="dpr-filter-service">
+                <option value="">All Services</option>
+                <option value="Surface">Surface</option>
+                <option value="Drilling">Drilling</option>
+                <option value="Work Over">Work Over</option>
+              </select>
+            </div>
+            <div class="col-md-3">
+              <label class="form-label small fw-medium">Discipline</label>
+              <select class="form-select" id="dpr-filter-discipline">
+                <option value="">All Disciplines</option>
+                <option value="Electrical">Electrical</option>
+                <option value="Mechanical">Mechanical</option>
+                <option value="Instrumentation">Instrumentation</option>
+              </select>
+            </div>
+            <div class="col-md-3 d-grid">
+              <button class="btn btn-secondary btn-sm" id="btn-reset-dpr-filters">Reset Filters</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="custom-card">
+          <div class="card-header">
+            <span>FMP Activity Tracker (Daily Progress Report)</span>
+            <div class="d-flex gap-2">
+              <button class="btn btn-outline-success btn-sm" id="btn-export-dpr">
+                <i class="bi bi-file-earmark-excel-fill me-1"></i> Export Excel
+              </button>
+              <button class="btn btn-outline-secondary btn-sm admin-only" onclick="downloadImportSample('dpr')" title="Download Excel Template">
+                <i class="bi bi-download"></i> Sample Template
+              </button>
+              <button class="btn btn-outline-primary btn-sm admin-only" onclick="triggerBulkImport('dpr')">
+                <i class="bi bi-file-earmark-excel-fill me-1"></i> Import Excel/CSV
+              </button>
+              <button class="btn btn-primary btn-sm admin-only" id="btn-add-dpr">
+                <i class="bi bi-plus-lg me-1"></i> Add Daily Log
+              </button>
+            </div>
+          </div>
+          <div class="card-body p-0">
+            <div class="table-responsive">
+              <table class="table table-hover table-custom" style="min-width: 1400px;">
+                <thead>
+                  <tr>
+                    <th>Sl. No.</th>
+                    <th>Date</th>
+                    <th>Service</th>
+                    <th>Discipline</th>
+                    <th>Installation/Rig</th>
+                    <th>Equipment</th>
+                    <th>Problem Reported</th>
+                    <th>Job Description</th>
+                    <th>Spares Consumed</th>
+                    <th>No. of Persons</th>
+                    <th>Date of Completion</th>
+                    <th>Notification No</th>
+                    <th>PM Order No</th>
+                    <th>HW/CW Permit No</th>
+                    <th>Order Status</th>
+                    <th>Job Status</th>
+                    <th>Remarks</th>
+                    <th class="text-end admin-only">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="dpr-table-body">
+                  <!-- Dynamic Rows -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANE 11: MISCELLANIES -->
+      <div id="pane-miscellanies" class="pane-content d-none">
+        <div class="filter-panel">
+          <div class="row g-3 align-items-end">
+            <div class="col-md-8">
+              <label class="form-label small fw-medium">Search Miscellaneous Files</label>
+              <input type="text" class="form-control" id="misc-search" placeholder="Search formats and references...">
+            </div>
+            <div class="col-md-4 d-grid">
+              <button class="btn btn-primary btn-sm admin-only" id="btn-add-misc">
+                <i class="bi bi-plus-lg me-1"></i> Upload Document/Format
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <h5 class="fw-bold mb-3">Miscellaneous Forms & Templates</h5>
+        <div id="misc-list-container">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- ================= MODALS ================= -->
+
+  <!-- 1. HR Manpower Modal -->
+  <div class="modal fade" id="modal-hr" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="modal-hr-title">Add HR Manpower</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <form id="form-hr">
+          <input type="hidden" id="hr-id">
+          <div class="modal-body">
+            <div class="mb-3">
+              <label class="form-label">Name</label>
+              <input type="text" class="form-control" id="hr-name" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Designation</label>
+              <input type="text" class="form-control" id="hr-designation" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Discipline</label>
+              <select class="form-select" id="hr-discipline" required>
+                <option value="Electrical">Electrical</option>
+                <option value="Mechanical">Mechanical</option>
+                <option value="Instrumentation">Instrumentation</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Installation Category</label>
+              <select class="form-select" id="hr-installation-cat" required>
+                <option value="FMP">FMP</option>
+                <option value="ST">Surface Technology (ST)</option>
+                <option value="DS">Drilling Services (DS)</option>
+                <option value="WS">Workover Services (WS)</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Specific Placement / Installation</label>
+              <input type="text" class="form-control" id="hr-placement" placeholder="e.g. ST-01, WS-Rig 5" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Contact Number</label>
+              <input type="text" class="form-control" id="hr-contact" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Email</label>
+              <input type="email" class="form-control" id="hr-email" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Qualifications</label>
+              <input type="text" class="form-control" id="hr-qualification" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Remarks</label>
+              <textarea class="form-control" id="hr-remarks" rows="2"></textarea>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn btn-primary">Save Changes</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Electrical License Modal -->
+  <div class="modal fade" id="modal-license" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="modal-license-title">Add License Holder</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <form id="form-license">
+          <input type="hidden" id="license-id">
+          <div class="modal-body">
+            <div class="mb-3">
+              <label class="form-label">Name</label>
+              <input type="text" class="form-control" id="license-name" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Designation</label>
+              <input type="text" class="form-control" id="license-designation" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">License Number</label>
+              <input type="text" class="form-control" id="license-number" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Expiry Date</label>
+              <input type="date" class="form-control" id="license-expiry" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Class of License</label>
+              <input type="text" class="form-control" id="license-class" placeholder="e.g. Class A (All Voltages)" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Authorized Voltage Level</label>
+              <input type="text" class="form-control" id="license-voltage" placeholder="e.g. Up to 33kV" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">State of Issue</label>
+              <input type="text" class="form-control" id="license-state" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Current Placement</label>
+              <input type="text" class="form-control" id="license-placement" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Remarks</label>
+              <textarea class="form-control" id="license-remarks" rows="2"></textarea>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn btn-primary">Save Changes</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Procurement Modal -->
+  <div class="modal fade" id="modal-procurement" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="modal-procurement-title">Register Procurement Case</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <form id="form-procurement">
+          <input type="hidden" id="procurement-id">
+          <!-- Indenter field auto-filled or selected depending on user role -->
+          <input type="hidden" id="procurement-indenter">
+          <div class="modal-body">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label">Section</label>
+                <select class="form-select" id="procurement-section" required>
+                  <option value="ST-E">ST-E (Surface Elec)</option>
+                  <option value="ST-M">ST-M (Surface Mech)</option>
+                  <option value="ST-I">ST-I (Surface Instt)</option>
+                  <option value="DS-E">DS-E (Drilling Elec)</option>
+                  <option value="DS-M">DS-M (Drilling Mech)</option>
+                  <option value="DS-I">DS-I (Drilling Instt)</option>
+                  <option value="WS-E">WS-E (Workover Elec)</option>
+                  <option value="WS-M">WS-M (Workover Mech)</option>
+                  <option value="WS-I">WS-I (Workover Instt)</option>
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Case Type</label>
+                <select class="form-select" id="procurement-type" required>
+                  <option value="Service">Service</option>
+                  <option value="Spare">Spare</option>
+                  <option value="Store">Store</option>
+                  <option value="Capital">Capital</option>
+                  <option value="Works">Works</option>
+                  <option value="Project">Project</option>
+                  <option value="Petty Purch">Petty Purch</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+              <div class="col-12">
+                <label class="form-label">Description of Case</label>
+                <textarea class="form-control" id="procurement-desc" rows="2" required></textarea>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Requirement Date</label>
+                <input type="date" class="form-control" id="procurement-req-date" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Case Initiated Date</label>
+                <input type="date" class="form-control" id="procurement-init-date" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">PR Number</label>
+                <input type="text" class="form-control" id="procurement-pr" placeholder="e.g. 100004821" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Purchase GP (PR)</label>
+                <input type="text" class="form-control" id="procurement-gp" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Sanctioned Amount (₹)</label>
+                <input type="number" class="form-control" id="procurement-amount" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Disha File No.</label>
+                <input type="text" class="form-control" id="procurement-disha" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Processed By</label>
+                <select class="form-select" id="procurement-process" required>
+                  <option value="Indenter">Indenter</option>
+                  <option value="SCM">SCM</option>
+                  <option value="NTA">NTA</option>
+                  <option value="CPD">CPD</option>
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Tender Number</label>
+                <input type="text" class="form-control" id="procurement-tender">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">OLA</label>
+                <input type="text" class="form-control" id="procurement-ola">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">PO Details</label>
+                <input type="text" class="form-control" id="procurement-po">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Date of Delivery</label>
+                <input type="date" class="form-control" id="procurement-delivery">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Payment Status</label>
+                <input type="text" class="form-control" id="procurement-payment" placeholder="e.g. Pending, Paid">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Status</label>
+                <select class="form-select" id="procurement-status" required>
+                  <option value="Initiated">Initiated</option>
+                  <option value="Tendering">Tendering</option>
+                  <option value="PO Placed">PO Placed</option>
+                  <option value="Delivered">Delivered</option>
+                  <option value="Closed">Closed</option>
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Dealing Officer</label>
+                <input type="text" class="form-control" id="procurement-officer" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Indenter Override (Admin only)</label>
+                <input type="text" class="form-control" id="procurement-indenter-display" placeholder="Assigned automatically">
+              </div>
+              <div class="col-12">
+                <label class="form-label">Remarks</label>
+                <textarea class="form-control" id="procurement-remarks" rows="2"></textarea>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn btn-primary">Save Changes</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. Audit Observation Modal -->
+  <div class="modal fade" id="modal-audit" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="modal-audit-title">Add Audit Observation</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <form id="form-audit">
+          <input type="hidden" id="audit-id">
+          <div class="modal-body">
+            <div class="mb-3">
+              <label class="form-label">Audit Date</label>
+              <input type="date" class="form-control" id="audit-date" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Category</label>
+              <select class="form-select" id="audit-category" required>
+                <option value="DGMS">DGMS</option>
+                <option value="OISD">OISD</option>
+                <option value="CHSE">CHSE</option>
+                <option value="Energy Audit">Energy Audit</option>
+                <option value="Technical Audit">Technical Audit</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Observation Details</label>
+              <textarea class="form-control" id="audit-observation" rows="3" required></textarea>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Severity</label>
+              <select class="form-select" id="audit-severity" required>
+                <option value="Low">Low</option>
+                <option value="Medium">Medium</option>
+                <option value="High">High</option>
+                <option value="Critical">Critical</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Recommendation</label>
+              <textarea class="form-control" id="audit-recommendation" rows="2" required></textarea>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Responsibility</label>
+              <input type="text" class="form-control" id="audit-responsibility" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Target Compliance Date</label>
+              <input type="date" class="form-control" id="audit-target-date" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Compliance Status</label>
+              <select class="form-select" id="audit-status" required>
+                <option value="Open">Open</option>
+                <option value="In-Progress">In-Progress</option>
+                <option value="Closed">Closed</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Actual Compliance Date</label>
+              <input type="date" class="form-control" id="audit-actual-date">
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Remarks</label>
+              <textarea class="form-control" id="audit-remarks" rows="2"></textarea>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn btn-primary">Save Changes</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. Installation Detail Modal -->
+  <div class="modal fade" id="modal-installation" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="modal-installation-title">Add Installation Details</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <form id="form-installation">
+          <input type="hidden" id="installation-id">
+          <!-- The installation category is derived from the active subtab in JS -->
+          <input type="hidden" id="installation-category">
+          <div class="modal-body">
+            <div class="mb-3">
+              <label class="form-label">Name / Rig Designation</label>
+              <input type="text" class="form-control" id="installation-name" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Location / Field Block</label>
+              <input type="text" class="form-control" id="installation-location" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Operational Status</label>
+              <select class="form-select" id="installation-status" required>
+                <option value="Operational">Operational</option>
+                <option value="Idle">Idle</option>
+                <option value="Under Maintenance">Under Maintenance</option>
+                <option value="Decommissioned">Decommissioned</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">In-Charge Officer</label>
+              <input type="text" class="form-control" id="installation-officer" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Contact Info</label>
+              <input type="text" class="form-control" id="installation-contact" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Major Equipment (comma separated)</label>
+              <textarea class="form-control" id="installation-equipment" rows="3" placeholder="e.g. Mud Pumps, CAT Generator, Separator Tanks"></textarea>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Remarks</label>
+              <textarea class="form-control" id="installation-remarks" rows="2"></textarea>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn btn-primary">Save Changes</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. File Upload / Document Modal (used for Circulars, Tech Docs, Miscellanies) -->
+  <div class="modal fade" id="modal-document" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="modal-document-title">Upload Document</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <form id="form-document">
+          <input type="hidden" id="doc-id">
+          <input type="hidden" id="doc-type-context"> <!-- 'circular', 'techdoc', or 'misc' -->
+          <div class="modal-body">
+            
+            <!-- Shared common fields -->
+            <div class="mb-3">
+              <label class="form-label">Title / Subject</label>
+              <input type="text" class="form-control" id="doc-title-field" required>
+            </div>
+
+            <!-- Contextual fields: Circular specific -->
+            <div id="fields-circular-only">
+              <div class="mb-3">
+                <label class="form-label">Reference Number</label>
+                <input type="text" class="form-control" id="doc-ref-no">
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Date of Issue</label>
+                <input type="date" class="form-control" id="doc-issue-date">
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Issuing Authority</label>
+                <input type="text" class="form-control" id="doc-authority">
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Category</label>
+                <select class="form-select" id="doc-circular-category">
+                  <option value="Safety">Safety</option>
+                  <option value="Technical">Technical</option>
+                  <option value="Administrative">Administrative</option>
+                  <option value="Operations">Operations</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Contextual fields: Tech Doc specific -->
+            <div id="fields-techdoc-only" class="d-none">
+              <div class="mb-3">
+                <label class="form-label">Document Number</label>
+                <input type="text" class="form-control" id="doc-number-field">
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Discipline</label>
+                <select class="form-select" id="doc-tech-discipline">
+                  <option value="Electrical">Electrical</option>
+                  <option value="Mechanical">Mechanical</option>
+                  <option value="Instrumentation">Instrumentation</option>
+                  <option value="Safety">Safety</option>
+                  <option value="Operations">Operations</option>
+                </select>
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Category</label>
+                <select class="form-select" id="doc-tech-category">
+                  <option value="Standard Operating Procedure (SOP)">Standard Operating Procedure (SOP)</option>
+                  <option value="Equipment Manual">Equipment Manual</option>
+                  <option value="Maintenance Checklist">Maintenance Checklist</option>
+                  <option value="Safety Guidelines">Safety Guidelines</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Contextual fields: Misc specific -->
+            <div id="fields-misc-only" class="d-none">
+              <div class="mb-3">
+                <label class="form-label">Description</label>
+                <textarea class="form-control" id="doc-misc-desc" rows="2"></textarea>
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Category</label>
+                <select class="form-select" id="doc-misc-category">
+                  <option value="Forms">Forms</option>
+                  <option value="Templates">Templates</option>
+                  <option value="References">References</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Select File (Simulation)</label>
+              <input type="file" class="form-control" id="doc-file-upload">
+              <div class="form-text">Choose a file to attach. Size limit: 10MB.</div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn btn-primary">Upload Document</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7. FMP DPR Modal -->
+  <div class="modal fade" id="modal-dpr" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="modal-dpr-title">Add Daily Activity Log</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <form id="form-dpr">
+          <input type="hidden" id="dpr-id">
+          <div class="modal-body">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label">Date</label>
+                <input type="date" class="form-control" id="dpr-date" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Services</label>
+                <select class="form-select" id="dpr-service" required>
+                  <option value="Surface">Surface</option>
+                  <option value="Drilling">Drilling</option>
+                  <option value="Work Over">Work Over</option>
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Discipline</label>
+                <select class="form-select" id="dpr-discipline" required>
+                  <option value="Electrical">Electrical</option>
+                  <option value="Mechanical">Mechanical</option>
+                  <option value="Instrumentation">Instrumentation</option>
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Installation / Rig Name</label>
+                <input type="text" class="form-control" id="dpr-installation" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Equipment</label>
+                <input type="text" class="form-control" id="dpr-equipment" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Notification No</label>
+                <input type="text" class="form-control" id="dpr-notification">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">PM Order No</label>
+                <input type="text" class="form-control" id="dpr-pm-order">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">HW/CW Permit No</label>
+                <input type="text" class="form-control" id="dpr-permit">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Number of Persons Engaged</label>
+                <input type="number" class="form-control" id="dpr-persons" min="1" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Date of Completion</label>
+                <input type="date" class="form-control" id="dpr-completion">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Order Status</label>
+                <input type="text" class="form-control" id="dpr-order-status" placeholder="e.g. Created, Released, Confirmed">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Job Status</label>
+                <select class="form-select" id="dpr-job-status" required>
+                  <option value="Pending">Pending</option>
+                  <option value="In Progress">In Progress</option>
+                  <option value="Completed">Completed</option>
+                </select>
+              </div>
+              <div class="col-12">
+                <label class="form-label">Problem Reported</label>
+                <textarea class="form-control" id="dpr-problem" rows="2" required></textarea>
+              </div>
+              <div class="col-12">
+                <label class="form-label">Job Description / Action Taken</label>
+                <textarea class="form-control" id="dpr-job-desc" rows="3" required></textarea>
+              </div>
+              <div class="col-12">
+                <label class="form-label">Spares Consumed (comma separated)</label>
+                <textarea class="form-control" id="dpr-spares" rows="2" placeholder="e.g. Cable Ties, Contact Cleaners, Gasket"></textarea>
+              </div>
+              <div class="col-12">
+                <label class="form-label">Remarks</label>
+                <textarea class="form-control" id="dpr-remarks" rows="2"></textarea>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn btn-primary">Save Activity</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- 8. Organogram Node Edit Modal -->
+  <div class="modal fade" id="modal-organogram" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="modal-organogram-title">Add/Edit Position</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <form id="form-organogram">
+          <input type="hidden" id="organogram-node-id">
+          <input type="hidden" id="organogram-parent-id">
+          <div class="modal-body">
+            <div class="mb-3">
+              <label class="form-label">Name</label>
+              <input type="text" class="form-control" id="organogram-name" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Designation / Title</label>
+              <input type="text" class="form-control" id="organogram-designation" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Discipline / Section</label>
+              <input type="text" class="form-control" id="organogram-discipline" placeholder="e.g. Electrical, Operations">
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn btn-primary">Save Position</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden File Input for Bulk Import -->
+  <input type="file" id="bulk-import-input" class="d-none" accept=".xlsx, .xls, .csv">
+
+  </div> <!-- /#app-container -->
+
+  <!-- SheetJS CDN (for Excel export) -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <!-- ApexCharts CDN (for beautiful visual analytics) -->
+  <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+  <!-- Bootstrap 5 Bundle JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Main Application Logic -->
+  <script src="app.js"></script>
+</body>
+</html>
